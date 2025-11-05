@@ -1,0 +1,14 @@
+﻿@model SistemaDeGestaoMercadinho.Models.Categoria
+
+<h1>Criar nova categoria</h1>
+
+<form asp-action="Create">
+	<div class="form-group">
+		<label asp-for="Nome" class="control-label"></label>
+		<input asp-for="Nome" class="form-control" />
+		<span asp-validation-for="Nome" class="text-danger"></span>
+	</div>
+	<div class="form-group">
+		<input type="submit" value="Criar" class="btn btn-primary" />
+	</div>
+</form>

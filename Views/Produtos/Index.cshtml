@@ -1,0 +1,33 @@
+﻿@model SistemaDeGestaoMercadinho.Models.Produto
+
+<h2>Detalhes do Produto</h2>
+
+<a asp-action="Create" class="btn btn-success">Novo Produto</a>
+
+<br />
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>Id</th>
+			<th>Nome</th>
+			<th>Preço</th>
+			<th>Quantidade em Estoque</th>
+			<th>Categoria</th>
+			<th>Fornecedor</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>@Model.Id</td>
+			<td>@Model.Nome</td>
+			<td>@Model.Preco.ToString("C")</td>
+			<td>@Model.Estoque</td>
+			<td>@Model.Categoria?.Nome</td>
+			<td>@Model.Fornecedor?.Nome</td>
+			<td>
+				<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+				<a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Deletar</a>
+			</td>
+		</tr>
+	</tbody>

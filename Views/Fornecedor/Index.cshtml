@@ -1,0 +1,30 @@
+﻿@model IEnumerable<SistemaDeGestaoMercadinho.Models.Fornecedor>
+
+<h2>Lista de Fornecedores</h2>
+
+<a asp-action="Create" class="btn btn-success">Novo Fornecedor</a>
+
+<br />
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>Id</th>
+			<th>Nome</th>
+			<th>Contato</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var fornecedor in Model)
+		{
+			<tr>
+				<td>@fornecedor.Id</td>
+				<td>@fornecedor.Nome</td>
+				<td>@fornecedor.Telefone</td>
+				<td>
+					<a asp-action="Edit" asp-route-id="@fornecedor.Id" class="btn btn-primary">Editar</a>
+					<a asp-action="Delete" asp-route-id="@fornecedor.Id" class="btn btn-danger">Deletar</a>
+				</td>
+			</tr>
+		}
+</table>
